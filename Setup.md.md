@@ -28,8 +28,6 @@ To ensure proper Kerberos authentication, you’ll need both forward and reverse
 
 Once both forward and reverse lookups resolve consistently, you can proceed to create and configure the Kerberos keytab.
 
-Got it 👍 I’ll keep your existing doc as-is and just add **two new subsections** for generating the keytab, one for MIT Kerberos and one for FreeIPA.
-
 ---
 
 ### Keytab Creation with MIT Kerberos
