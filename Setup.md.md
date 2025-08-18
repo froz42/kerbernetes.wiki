@@ -32,19 +32,13 @@ Once both forward and reverse lookups resolve consistently, you can proceed to c
 
 ### Keytab Creation with MIT Kerberos
 
-1. **Create a host principal**
-
-   ```bash
-   kadmin.local -q "addprinc -randkey host/kerbernetes.example.com@EXAMPLE.COM"
-   ```
-
-2. **Create a service principal for HTTP**
+1. **Create a service principal for HTTP**
 
    ```bash
    kadmin.local -q "addprinc -randkey HTTP/kerbernetes.example.com@EXAMPLE.COM"
    ```
 
-3. **Export the principals to a keytab**
+2. **Export the principals to a keytab**
 
    ```bash
    kadmin.local -q "ktadd -k /tmp/kerbernetes_krb5.keytab HTTP/kerbernetes.example.com@EXAMPLE.COM"
