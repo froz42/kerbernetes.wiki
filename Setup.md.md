@@ -153,4 +153,14 @@ helm repo add froz42 oci://ghcr.io/froz42/kerbernetes
 helm install kerbernetes froz42/kerbernetes -f values.yaml
 ```
 
+## Testing Kerberos Authentication
 
+Once Kerbernetes is deployed and the keytab/Ingress are configured, you can test Kerberos authentication using `curl` with the `--negotiate` option.
+
+Make sure you have a valid Kerberos ticket (`kinit user@EXAMPLE.COM`), then run:
+
+```bash
+curl --negotiate -u : https://kerbernetes.example.com/api/auth/kerberos
+```
+
+If authentication is successful, you should receive a valid response token from Kerbernetes, if not check the logs.
