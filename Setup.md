@@ -189,3 +189,55 @@ spec:
 - **ldapGroupDN** → The full distinguished name of the LDAP group.
 - **bindings** → One or more Kubernetes RBAC roles/cluster roles that members of this LDAP group should inherit.
 - In this example, all users in the `admin` LDAP group will have full `cluster-admin` permissions inside Kubernetes.
+
+Got it ✅ — you can add a **Client Setup** section that explains how to install the helper binary and configure `kubectl` with the `exec` plugin. Here’s a draft that matches your examples:
+
+---
+
+## Client Setup
+
+To authenticate to Kubernetes using Kerberos, you need the `kerbernetes` client binary and an `exec` configuration in your kubeconfig.
+
+### 1. Install the client
+
+```bash
+wget https://raw.githubusercontent.com/froz42/kerbernetes/main/client/kerbernetes
+chmod +x kerbernetes
+sudo mv kerbernetes /usr/local/bin/
+```
+
+Make sure it’s in your `$PATH`:
+
+```bash
+kerbernetes
+```
+
+### 2. Configure `kubectl`
+
+Instead of editing `~/.kube/config` manually, you can add the user with:
+
+```bash
+kubectl config set-credentials kerbernetes@your-cluster-name \
+  --exec-command=kerbernetes \
+  --exec-api-version=client.authentication.k8s.io/v1beta1 \
+  --exec-arg="https://kerbernetes.example.com/api/auth/kerberos" \
+  --exec-arg="your-cluster-name" \
+  --exec-interactive-mode="Never"
+```
+
+Then set your context to use this user:
+
+```bash
+kubectl config set-context kerbernetes@your-cluster-name \
+  --cluster=your-cluster-name \
+  --user=kerbernetes@your-cluster-name
+kubectl config use-context kerbernetes@your-cluster-name
+```
+
+### 3. Test the setup
+
+To verify that everything is working, run:
+
+```bash
+kubectl get pods
+```
