@@ -21,7 +21,7 @@ Kerbernetes simplifies access control in Kubernetes by integrating Kerberos and 
 
 ## Setup Guide
 
-See the [Setup Guide](Setup.md) for detailed instructions on how to set up Kerbernetes in your environment.
+See the [Setup Guide](Setup) for detailed instructions on how to set up Kerbernetes in your environment.
 
 ## License
 
