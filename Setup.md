@@ -163,8 +163,6 @@ curl --negotiate -u : https://kerbernetes.example.com/api/auth/kerberos
 
 If authentication is successful, you should receive a valid response token from Kerbernetes, if not check the logs.
 
-You can add an **optional CRD section** for LDAP integration like this, keeping it separate from your core config:
-
 ## Optional: LDAP Group Bindings
 
 If **LDAP is enabled**, you can bind LDAP groups directly to Kubernetes RBAC roles using the `LdapGroupBinding` CRD provided by Kerbernetes.
