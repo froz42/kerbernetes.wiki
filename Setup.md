@@ -66,7 +66,6 @@ Once both forward and reverse lookups resolve consistently, you can proceed to c
      -k /etc/krb5.keytab
    ```
 
-
 ### Keytab Creation with Active Directory
 
 I don't know how to do it. Contributions are welcomes
@@ -143,7 +142,6 @@ ingress:
     - hosts:
         - kerbernetes.example.com
       secretName: kerbernetes-tls
-
 ```
 
 You can install using:
@@ -164,3 +162,30 @@ curl --negotiate -u : https://kerbernetes.example.com/api/auth/kerberos
 ```
 
 If authentication is successful, you should receive a valid response token from Kerbernetes, if not check the logs.
+
+You can add an **optional CRD section** for LDAP integration like this, keeping it separate from your core config:
+
+## Optional: LDAP Group Bindings
+
+If **LDAP is enabled**, you can bind LDAP groups directly to Kubernetes RBAC roles using the `LdapGroupBinding` CRD provided by Kerbernetes.
+
+For example, to map the LDAP group `cn=admin,ou=tech,ou=groups,ou=bocal,dc=42paris,dc=fr` to the built-in `cluster-admin` role:
+
+```yaml
+apiVersion: rbac.kerbernetes.io/v1
+kind: LdapGroupBinding
+metadata:
+  name: admin-binding
+spec:
+  ldapGroupDN: "cn=admin,ou=tech,ou=groups,ou=bocal,dc=42paris,dc=fr"
+  bindings:
+    - apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cluster-admin
+```
+
+### Explanation
+
+- **ldapGroupDN** → The full distinguished name of the LDAP group.
+- **bindings** → One or more Kubernetes RBAC roles/cluster roles that members of this LDAP group should inherit.
+- In this example, all users in the `admin` LDAP group will have full `cluster-admin` permissions inside Kubernetes.
