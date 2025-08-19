@@ -121,12 +121,11 @@ secrets:
 
 ldap:
   enabled: true
-  url: ldap://openldap.default.svc.cluster.local:389
-  baseDN: dc=example,dc=com
+  url: ldaps://ldap.example.com
   userBaseDN: ou=users,dc=example,dc=com
-  userFilter: "(uid=%s)"
+  userFilter: "(uid=%s)" # adapt this to your ldap distribution
   groupBaseDN: ou=groups,dc=example,dc=com
-  groupFilter: "(member=%s)"
+  groupFilter: "(member=%s)" # adapt this to your ldap distribution
   bindDN: cn=read,dc=example,dc=com
 
 ingress:
