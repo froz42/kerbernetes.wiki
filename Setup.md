@@ -190,8 +190,6 @@ spec:
 - **bindings** → One or more Kubernetes RBAC roles/cluster roles that members of this LDAP group should inherit.
 - In this example, all users in the `admin` LDAP group will have full `cluster-admin` permissions inside Kubernetes.
 
-Got it ✅ — you can add a **Client Setup** section that explains how to install the helper binary and configure `kubectl` with the `exec` plugin. Here’s a draft that matches your examples:
-
 ---
 
 ## Client Setup
