@@ -106,14 +106,16 @@ Below is a sample configuration file to deploy Kerbernetes with **OpenLDAP** int
 ```yaml
 replicaCount: 1
 
-image:
-  repository: ghcr.io/froz42/kerbernetes
-  tag: v0.0.12
-  pullPolicy: IfNotPresent
-
-service:
-  type: ClusterIP
-  port: 3000
+token:
+  # NOTE:
+  # The `audience` depends on your Kubernetes distribution.
+  # - For **k3s**, it is usually: `k3s`
+  # - For **Talos**, use the Control Plane API URL
+  # - For upstream Kubernetes, typically: `https://kubernetes.default.svc.cluster.local`
+  #
+  # If you encounter `token unauthorized` errors, check the kube-apiserver logs.
+  # The logs will indicate the expected audience (scope) required.
+  audience: "https://kubernetes.default.svc.cluster.local"
 
 secrets:
   keytabSecret: krb5-keytab
@@ -141,6 +143,7 @@ ingress:
     - hosts:
         - kerbernetes.example.com
       secretName: kerbernetes-tls
+
 ```
 
 You can install using:
